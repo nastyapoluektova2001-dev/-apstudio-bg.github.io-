@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Studio — Дизайн, ремонт и комплектация интерьеров</title>
+<meta name="description" content="AP Studio — дизайн интерьеров, ремонт под ключ, комплектация итальянскими мебельными брендами, производство корпусной мебели. Варна, Болгария. На рынке более 30 лет.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#F5F3EF; --bg2:#EDEAE4; --bg3:#E4E0D8;
+  --text:#1A1A1A; --text2:#6B6760; --text3:#9C9890;
+  --gold:#B8975A; --gold2:#8B7043;
+  --white:#FFFFFF; --border:rgba(26,26,26,0.12);
+}
+html { scroll-behavior: smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:15px; line-height:1.6; }
+h1,h2,h3,h4 { font-family:'Cormorant Garamond',serif; font-weight:400; }
+
+/* NAV */
+nav { position:sticky; top:0; z-index:100; background:var(--bg); border-bottom:0.5px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:18px 48px; }
+.logo { font-family:'Cormorant Garamond',serif; font-size:20px; letter-spacing:0.14em; text-decoration:none; color:var(--text); }
+.logo span { color:var(--gold); }
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text2); text-decoration:none; transition:color 0.2s; }
+.nav-links a:hover { color:var(--text); }
+.nav-lang { display:flex; gap:6px; }
+.lang-btn { font-size:11px; padding:4px 9px; border:0.5px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s; }
+.lang-btn.active, .lang-btn:hover { background:var(--text); color:var(--bg); border-color:var(--text); }
+.nav-menu-btn { display:none; background:none; border:none; cursor:pointer; flex-direction:column; gap:5px; padding:4px; }
+.nav-menu-btn span { display:block; width:22px; height:1px; background:var(--text); }
+
+/* HERO */
+.hero { display:grid; grid-template-columns:1fr 1fr; min-height:88vh; border-bottom:0.5px solid var(--border); }
+.hero-left { padding:80px 48px; display:flex; flex-direction:column; justify-content:center; gap:28px; border-right:0.5px solid var(--border); }
+.eyebrow { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.hero-title { font-size:52px; line-height:1.1; }
+.hero-title em { font-style:italic; color:var(--text2); }
+.hero-desc { font-size:14px; line-height:1.8; color:var(--text2); max-width:420px; }
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
+.btn-primary { padding:13px 30px; background:var(--text); color:var(--bg); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer; font-family:'Inter',sans-serif; text-decoration:none; display:inline-block; transition:background 0.2s; }
+.btn-primary:hover { background:var(--gold2); }
+.btn-outline { padding:13px 30px; background:transparent; color:var(--text); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; border:0.5px solid var(--text); cursor:pointer; font-family:'Inter',sans-serif; text-decoration:none; display:inline-block; transition:background 0.2s; }
+.btn-outline:hover { background:var(--bg2); }
+.hero-right { background:var(--bg2); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.hero-room-mock { width:300px; height:280px; border:0.5px solid var(--border); background:var(--white); position:relative; margin:0 auto 20px; overflow:hidden; }
+.room-wall { position:absolute; top:0; left:0; right:0; height:55%; background:#EDE8E0; }
+.room-floor { position:absolute; bottom:0; left:0; right:0; height:45%; background:var(--bg3); }
+.room-sofa { position:absolute; bottom:44%; left:30px; right:30px; height:60px; background:#C8BBA8; }
+.room-sofa-back { position:absolute; top:-22px; left:0; right:0; height:24px; background:#B5A896; }
+.room-lamp { position:absolute; top:24px; right:40px; width:2px; height:70px; background:var(--gold); }
+.room-lamp::after { content:''; position:absolute; top:0; left:-14px; width:30px; height:16px; border-radius:50% 50% 0 0; background:var(--gold); }
+.room-tag { position:absolute; bottom:12px; left:16px; font-size:10px; letter-spacing:0.08em; color:var(--text3); }
+
+/* STATS */
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:0.5px solid var(--border); }
+.stat { padding:32px 24px; text-align:center; border-right:0.5px solid var(--border); }
+.stat:last-child { border-right:none; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:42px; color:var(--text); }
+.stat-label { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text3); margin-top:6px; }
+
+/* SECTIONS */
+section { padding:72px 48px; }
+.section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:40px; }
+.section-eyebrow { font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.section-title { font-size:34px; }
+.section-link { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); text-decoration:none; }
+.section-link:hover { color:var(--gold2); }
+
+/* SERVICES */
+#services { border-bottom:0.5px solid var(--border); }
+.services-grid { display:grid; grid-template-columns:repeat(4,1fr); border:0.5px solid var(--border); }
+.service-item { padding:32px 24px; border-right:0.5px solid var(--border); border-bottom:0.5px solid var(--border); transition:background 0.2s; }
+.service-item:hover { background:var(--white); }
+.service-item:nth-child(4n) { border-right:none; }
+.service-item:nth-last-child(-n+4) { border-bottom:none; }
+.service-icon { width:36px; height:36px; border:0.5px solid var(--border); display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:var(--gold); font-size:16px; }
+.service-num { font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--gold); margin-bottom:10px; }
+.service-name { font-size:14px; color:var(--text); margin-bottom:6px; font-weight:500; }
+.service-desc { font-size:12px; color:var(--text3); line-height:1.6; }
+
+/* PORTFOLIO */
+#portfolio { border-bottom:0.5px solid var(--border); }
+.portfolio-grid { display:grid; grid-template-columns:2fr 1fr; gap:1px; background:var(--border); }
+.p-item { min-height:280px; position:relative; overflow:hidden; cursor:pointer; }
+.p-item.tall { grid-row:span 2; min-height:560px; }
+.p-bg { position:absolute; inset:0; transition:transform 0.6s ease; }
+.p-item:hover .p-bg { transform:scale(1.04); }
+.p-bg-1 { background:linear-gradient(160deg,#D4C9B8,#A89880); }
+.p-bg-2 { background:linear-gradient(160deg,#C5BDB3,#8E8479); }
+.p-bg-3 { background:linear-gradient(160deg,#BFC4C8,#7B858D); }
+.p-label { position:absolute; bottom:0; left:0; right:0; padding:28px; background:linear-gradient(to top,rgba(0,0,0,0.5),transparent); }
+.p-tag { font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:4px; }
+.p-name { font-family:'Cormorant Garamond',serif; font-size:24px; color:#fff; }
+.p-meta { font-size:11px; color:rgba(255,255,255,0.6); margin-top:3px; }
+.p-corner { position:absolute; top:20px; right:20px; width:48px; height:48px; border:0.5px solid rgba(255,255,255,0.3); }
+
+/* ADVANTAGES */
+#advantages { background:var(--text); padding:72px 48px; }
+#advantages .section-title { color:var(--bg); }
+#advantages .section-eyebrow { color:var(--gold); }
+.adv-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.08); margin-top:40px; }
+.adv-item { background:var(--text); padding:36px 28px; }
+.adv-num { font-family:'Cormorant Garamond',serif; font-size:42px; color:var(--gold); margin-bottom:12px; }
+.adv-title { font-size:14px; color:var(--bg); margin-bottom:8px; font-weight:500; }
+.adv-desc { font-size:12px; color:var(--text3); line-height:1.7; }
+
+/* DOORS */
+#doors { border-bottom:0.5px solid var(--border); }
+.doors-filter { display:flex; gap:8px; margin-bottom:32px; flex-wrap:wrap; }
+.filter-btn { padding:8px 18px; font-size:11px; letter-spacing:0.07em; border:0.5px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s; }
+.filter-btn.active, .filter-btn:hover { background:var(--text); color:var(--bg); border-color:var(--text); }
+.doors-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+.door-card { background:var(--white); cursor:pointer; transition:background 0.2s; }
+.door-card:hover { background:var(--bg); }
+.door-img { height:220px; overflow:hidden; position:relative; }
+.door-img svg { transition:transform 0.5s ease; }
+.door-card:hover .door-img svg { transform:scale(1.04); }
+.door-label-over { position:absolute; top:12px; left:12px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; background:var(--text); color:var(--bg); padding:4px 10px; }
+.door-info { padding:20px 22px; }
+.door-collection { font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.door-name { font-size:15px; color:var(--text); margin-bottom:5px; font-family:'Cormorant Garamond',serif; }
+.door-spec { font-size:12px; color:var(--text3); line-height:1.55; }
+.door-tags { display:flex; gap:5px; flex-wrap:wrap; margin-top:10px; }
+.door-tag { font-size:10px; padding:3px 9px; border:0.5px solid var(--border); color:var(--text3); }
+.door-price { font-size:12px; color:var(--gold); margin-top:12px; letter-spacing:0.06em; cursor:pointer; display:inline-block; }
+.door-price:hover { color:var(--gold2); }
+
+/* FURNITURE */
+#furniture { border-bottom:0.5px solid var(--border); background:var(--bg2); }
+.furniture-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); }
+.furniture-card { background:var(--white); padding:32px 24px; cursor:pointer; transition:background 0.2s; }
+.furniture-card:hover { background:var(--bg); }
+.furniture-num { font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--gold); margin-bottom:14px; }
+.furniture-name { font-size:15px; color:var(--text); margin-bottom:8px; font-weight:500; }
+.furniture-desc { font-size:12px; color:var(--text3); line-height:1.7; }
+.furniture-link { display:inline-block; margin-top:14px; font-size:11px; color:var(--gold); letter-spacing:0.07em; text-decoration:none; }
+
+/* BRANDS */
+#brands { border-bottom:0.5px solid var(--border); background:var(--bg); padding:72px 48px; }
+.brands-intro { max-width:620px; font-size:14px; color:var(--text2); line-height:1.8; margin-top:16px; margin-bottom:40px; }
+.brands-cloud { display:flex; flex-wrap:wrap; gap:8px; }
+.brand-chip { padding:7px 16px; border:0.5px solid var(--border); font-size:12px; color:var(--text2); background:var(--white); transition:all 0.15s; cursor:default; }
+.brand-chip:hover { border-color:var(--gold); color:var(--text); }
+.brands-note { margin-top:28px; font-size:13px; color:var(--text3); line-height:1.7; }
+.brands-note strong { color:var(--gold); }
+
+/* ABOUT */
+#about { display:grid; grid-template-columns:1fr 1fr; border-bottom:0.5px solid var(--border); padding:0; }
+.about-left { padding:72px 48px; border-right:0.5px solid var(--border); }
+.about-right { padding:72px 48px; background:var(--bg2); }
+.about-text { font-size:14px; color:var(--text2); line-height:1.8; margin-top:20px; }
+.about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); margin-top:32px; }
+.about-stat { background:var(--white); padding:24px 20px; }
+.about-stat-num { font-family:'Cormorant Garamond',serif; font-size:38px; color:var(--gold); }
+.about-stat-label { font-size:11px; color:var(--text2); margin-top:5px; letter-spacing:0.05em; }
+
+/* CONTACT */
+#contact { display:grid; grid-template-columns:1fr 1fr; padding:0; border-bottom:0.5px solid var(--border); }
+.contact-left { padding:72px 48px; border-right:0.5px solid var(--border); }
+.contact-right { padding:72px 48px; }
+.contact-info { margin-top:32px; display:flex; flex-direction:column; gap:16px; }
+.contact-row { display:flex; align-items:center; gap:14px; font-size:14px; color:var(--text2); text-decoration:none; transition:color 0.2s; }
+.contact-row:hover { color:var(--text); }
+.contact-icon-box { width:36px; height:36px; border:0.5px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:15px; }
+.form-title { font-family:'Cormorant Garamond',serif; font-size:26px; margin-bottom:28px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-group { margin-bottom:16px; }
+.form-label { display:block; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3); margin-bottom:7px; }
+.form-input,.form-select,.form-textarea { width:100%; padding:12px 14px; border:0.5px solid var(--border); background:var(--white); font-size:13px; color:var(--text); font-family:'Inter',sans-serif; outline:none; transition:border-color 0.2s; appearance:none; -webkit-appearance:none; border-radius:0; }
+.form-input:focus,.form-select:focus,.form-textarea:focus { border-color:var(--gold); }
+.form-textarea { resize:none; }
+.btn-submit { width:100%; padding:14px; background:var(--text); color:var(--bg); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; border:none; cursor:pointer; font-family:'Inter',sans-serif; transition:background 0.2s; margin-top:4px; }
+.btn-submit:hover { background:var(--gold2); }
+
+/* FOOTER */
+footer { background:var(--text); padding:36px 48px; }
+.footer-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; padding-bottom:28px; border-bottom:0.5px solid rgba(255,255,255,0.08); }
+.footer-logo { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--bg); letter-spacing:0.14em; }
+.footer-logo span { color:var(--gold); }
+.footer-links { display:flex; gap:28px; }
+.footer-links a { font-size:11px; letter-spacing:0.08em; color:var(--text3); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--bg); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:11px; color:var(--text3); flex-wrap:wrap; gap:12px; }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:200; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:var(--white); padding:44px; max-width:460px; width:90%; position:relative; }
+.modal-close { position:absolute; top:16px; right:20px; background:none; border:none; font-size:22px; cursor:pointer; color:var(--text3); line-height:1; }
+.modal-close:hover { color:var(--text); }
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+  .brands-cloud .brand-chip { font-size:11px; }
+}
+@media(max-width:900px) {
+  nav { padding:16px 20px; }
+  .nav-links,.nav-lang { display:none; }
+  .nav-menu-btn { display:flex; }
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:48px 20px; }
+  .hero-title { font-size:38px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  section { padding:48px 20px; }
+  #advantages { padding:48px 20px; }
+  #brands { padding:48px 20px; }
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .service-item:nth-child(4n) { border-right:0.5px solid var(--border); }
+  .service-item:nth-child(2n) { border-right:none; }
+  .portfolio-grid { grid-template-columns:1fr; }
+  .p-item.tall { grid-row:span 1; min-height:260px; }
+  .adv-grid { grid-template-columns:1fr 1fr; }
+  .doors-grid { grid-template-columns:1fr 1fr; }
+  .furniture-grid { grid-template-columns:1fr 1fr; }
+  #about { grid-template-columns:1fr; }
+  .about-left { padding:48px 20px; border-right:none; border-bottom:0.5px solid var(--border); }
+  .about-right { padding:48px 20px; }
+  #contact { grid-template-columns:1fr; }
+  .contact-left { padding:48px 20px; border-right:none; border-bottom:0.5px solid var(--border); }
+  .contact-right { padding:48px 20px; }
+  footer { padding:28px 20px; }
+}
+@media(max-width:560px) {
+  .doors-grid,.adv-grid,.furniture-grid,.services-grid { grid-template-columns:1fr; }
+  .service-item:nth-child(n) { border-right:none; }
+  .form-row { grid-template-columns:1fr; }
+  .about-stats { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">AP <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#portfolio">Портфолио</a></li>
+    <li><a href="#doors">Двери</a></li>
+    <li><a href="#furniture">Мебель</a></li>
+    <li><a href="#brands">Фабрики</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <div class="nav-lang">
+    <button class="lang-btn active">RU</button>
+    <button class="lang-btn">UA</button>
+    <button class="lang-btn">EN</button>
+    <button class="lang-btn">BG</button>
+  </div>
+  <button class="nav-menu-btn" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Дизайн · Ремонт · Комплектация · Производство</div>
+    <h1 class="hero-title">Пространство,<br>которое говорит<br><em>о вас</em></h1>
+    <p class="hero-desc">Создаём интерьеры под ключ — от авторского дизайна до комплектации итальянскими мебельными брендами и производства корпусной мебели. На рынке более 30 лет.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Оставить заявку</a>
+      <a href="#doors" class="btn-outline">Каталог дверей</a>
+      <a href="#portfolio" class="btn-outline">Портфолио</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="text-align:center;">
+      <div class="hero-room-mock">
+        <div class="room-wall"></div>
+        <div class="room-floor"></div>
+        <div class="room-sofa"><div class="room-sofa-back"></div></div>
+        <div class="room-lamp"></div>
+        <div class="room-tag">Проект · Варна, 2024</div>
+      </div>
+      <div style="font-size:11px;letter-spacing:0.12em;color:var(--text3);">AP Studio · Premium Interior</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Лет на рынке</div></div>
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Реализованных проектов</div></div>
+  <div class="stat"><div class="stat-num">1000+</div><div class="stat-label">Фабрик-партнёров</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">Страны присутствия</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Что мы делаем</div>
+      <h2 class="section-title">Полный цикл — от концепции до объекта</h2>
+    </div>
+    <a href="#contact" class="section-link">Обсудить проект →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name">Дизайн интерьера</div>
+      <div class="service-desc">Авторская концепция, чертежи, 3D-визуализация, авторский надзор за реализацией проекта</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name">Ремонт под ключ</div>
+      <div class="service-desc">Полный цикл ремонтных работ под авторским надзором. Контроль качества на каждом этапе</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name">Комплектация итальянскими брендами</div>
+      <div class="service-desc">Мебель, свет, сантехника, декор — поставка напрямую с более чем 1000 европейских фабрик по оптовым ценам</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-name">Производство корпусной мебели</div>
+      <div class="service-desc">Собственное производство: кухни, шкафы-купе, гардеробные, библиотеки, ТВ-зоны по индивидуальным проектам</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-name">Межкомнатные двери</div>
+      <div class="service-desc">Широкий каталог: скрытые, фрезерованные, стеклянные, классические. Установка под ключ</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-name">Бронированные двери</div>
+      <div class="service-desc">Входные бронированные двери от ведущих европейских производителей с установкой</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">07</div>
+      <div class="service-name">Итальянская мебель</div>
+      <div class="service-desc">Диваны, кухни, спальни, обеденные группы — каталоги более 1000 фабрик. Цены как в Европе</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">08</div>
+      <div class="service-name">Комплектация объектов</div>
+      <div class="service-desc">Полная комплектация квартир, домов, отелей, ресторанов и офисов — от одного контакта</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Наши работы</div>
+      <h2 class="section-title">Портфолио</h2>
+    </div>
+    <a href="#contact" class="section-link">Обсудить проект →</a>
+  </div>
+  <div class="portfolio-grid">
+    <div class="p-item tall">
+      <div class="p-bg p-bg-1"></div>
+      <div class="p-corner"></div>
+      <div class="p-label">
+        <div class="p-tag">Квартира · 165 м²</div>
+        <div class="p-name">Апартаменты в минимализме</div>
+        <div class="p-meta">Варна · 2024 · Полная комплектация</div>
+      </div>
+    </div>
+    <div class="p-item">
+      <div class="p-bg p-bg-2"></div>
+      <div class="p-label">
+        <div class="p-tag">Пентхаус · 220 м²</div>
+        <div class="p-name">Современная классика</div>
+        <div class="p-meta">София · 2023 · Итальянская мебель</div>
+      </div>
+    </div>
+    <div class="p-item">
+      <div class="p-bg p-bg-3"></div>
+      <div class="p-label">
+        <div class="p-tag">Вилла · 380 м²</div>
+        <div class="p-name">Средиземноморский стиль</div>
+        <div class="p-meta">Несебр · 2024 · Под ключ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="section-eyebrow">Почему AP Studio</div>
+  <h2 class="section-title">Наши преимущества</h2>
+  <div class="adv-grid">
+    <div class="adv-item">
+      <div class="adv-num">01</div>
+      <div class="adv-title">Более 30 лет на рынке</div>
+      <div class="adv-desc">Многолетний опыт работы с частными клиентами, застройщиками, отелями и ресторанами в нескольких странах</div>
+    </div>
+    <div class="adv-item">
+      <div class="adv-num">02</div>
+      <div class="adv-title">1000+ фабрик-партнёров</div>
+      <div class="adv-desc">Прямые контракты с более чем 1000 итальянскими и европейскими фабриками. Оптовые цены без посредников</div>
+    </div>
+    <div class="adv-item">
+      <div class="adv-num">03</div>
+      <div class="adv-title">Полный цикл под ключ</div>
+      <div class="adv-desc">Берём на себя весь объект — от дизайн-концепции до последней ручки и подушки на диване</div>
+    </div>
+    <div class="adv-item">
+      <div class="adv-num">04</div>
+      <div class="adv-title">Гарантия оригинала</div>
+      <div class="adv-desc">Каждый заказ с документами производителя. Только сертифицированная продукция от проверенных поставщиков</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOORS -->
+<section id="doors">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Каталог дверей</div>
+      <h2 class="section-title">Межкомнатные двери</h2>
+    </div>
+    <a href="#contact" class="section-link">Запросить полный каталог →</a>
+  </div>
+  <p style="font-size:14px;color:var(--text2);line-height:1.8;max-width:680px;margin-bottom:32px;">Полный ассортимент: скрытые двери с алюминиевым коробом, фрезерованные коллекции West и Flat, классическая серия Classic Loft, стеклянные и зеркальные двери. Высота полотна до 2700 мм. Покраска по каталогу RAL/NCS, итальянская фурнитура AGB и Anselmi. Установка под ключ.</p>
+  <div class="doors-filter">
+    <button class="filter-btn active" onclick="filterDoors(this,'all')">Все коллекции</button>
+    <button class="filter-btn" onclick="filterDoors(this,'concealed')">Скрытые / Optimum</button>
+    <button class="filter-btn" onclick="filterDoors(this,'evolushion')">Evolushion / Line</button>
+    <button class="filter-btn" onclick="filterDoors(this,'west')">West</button>
+    <button class="filter-btn" onclick="filterDoors(this,'flat')">Flat</button>
+    <button class="filter-btn" onclick="filterDoors(this,'classic')">Classic Loft</button>
+    <button class="filter-btn" onclick="filterDoors(this,'glass')">Стеклянные</button>
+    <button class="filter-btn" onclick="filterDoors(this,'forte')">Forte</button>
+    <button class="filter-btn" onclick="filterDoors(this,'vip')">VIP</button>
+  </div>
+  <div class="doors-grid">
+
+    <!-- OPTIMUM -->
+    <div class="door-card" data-coll="concealed">
+      <div class="door-img" style="background:#DDDFE0;">
+        <div class="door-label-over">В наличии</div>
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#D8DADA"/>
+          <!-- room background -->
+          <rect x="0" y="0" width="320" height="130" fill="#C8CECE"/>
+          <!-- door in room -->
+          <rect x="105" y="10" width="110" height="200" fill="#F0F0F0" stroke="#1A1A1A" stroke-width="2"/>
+          <!-- aluminium edge black -->
+          <rect x="105" y="10" width="110" height="200" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+          <!-- handle -->
+          <rect x="195" y="100" width="4" height="28" rx="2" fill="#555"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Optimum — Скрытые двери</div>
+        <div class="door-name">Optimum Primer</div>
+        <div class="door-spec">Грунтовка под отделку стен · Алюм. скрытый короб · Высота до 2000 мм · Кромка алюминий или чёрная</div>
+        <div class="door-tags"><span class="door-tag">В наличии</span><span class="door-tag">Скрытый короб</span><span class="door-tag">Под покраску</span></div>
+        <div class="door-price" onclick="openModal('Optimum Primer')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- EVOLUSHION -->
+    <div class="door-card" data-coll="evolushion">
+      <div class="door-img" style="background:#E8E2D8;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#E4DDD3"/>
+          <rect x="0" y="0" width="320" height="130" fill="#D8D0C4"/>
+          <!-- door flush frame -->
+          <rect x="95" y="8" width="130" height="204" fill="#EDE5D8" stroke="#C4B8A8" stroke-width="1.5"/>
+          <!-- wood grain lines -->
+          <line x1="105" y1="8" x2="105" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="115" y1="8" x2="115" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="125" y1="8" x2="125" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="135" y1="8" x2="135" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="145" y1="8" x2="145" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="155" y1="8" x2="155" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="165" y1="8" x2="165" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="175" y1="8" x2="175" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="185" y1="8" x2="185" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="195" y1="8" x2="195" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="205" y1="8" x2="205" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="215" y1="8" x2="215" y2="212" stroke="#D4C8B8" stroke-width="0.8" opacity="0.6"/>
+          <!-- handle -->
+          <circle cx="110" cy="110" r="4" fill="#9C9890"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Evolushion, Line</div>
+        <div class="door-name">Evolushion 01 — Шпон дуба</div>
+        <div class="door-spec">Шпон натуральный тёплый · Flush door frame · Высота до 2700 мм · Открывание внутрь</div>
+        <div class="door-tags"><span class="door-tag">Шпон</span><span class="door-tag">Flush frame</span><span class="door-tag">2700 мм</span></div>
+        <div class="door-price" onclick="openModal('Evolushion 01')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- EVOLUSHION 03 GREY -->
+    <div class="door-card" data-coll="evolushion">
+      <div class="door-img" style="background:#CECECE;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#C8C8C8"/>
+          <rect x="0" y="0" width="320" height="130" fill="#BCBCBC"/>
+          <rect x="95" y="8" width="130" height="204" fill="#D0D0D0" stroke="#AAAAAA" stroke-width="1.5"/>
+          <!-- handle -->
+          <circle cx="110" cy="110" r="4" fill="#888"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Evolushion, Line</div>
+        <div class="door-name">Evolushion 03 — Серый RAL</div>
+        <div class="door-spec">Покраска RAL/NCS · Flush door frame · Высота до 2700 мм · Грунт + шпон</div>
+        <div class="door-tags"><span class="door-tag">RAL/NCS</span><span class="door-tag">Flush frame</span></div>
+        <div class="door-price" onclick="openModal('Evolushion 03')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- FLAT 07 -->
+    <div class="door-card" data-coll="flat">
+      <div class="door-img" style="background:#C8C0AE;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#C4BAA8"/>
+          <rect x="0" y="0" width="320" height="130" fill="#B8AE9C"/>
+          <rect x="95" y="8" width="130" height="204" fill="#C8BDA8" stroke="#9C9080" stroke-width="0.8"/>
+          <!-- aluminium mouldings horizontal -->
+          <rect x="95" y="54" width="130" height="4" fill="#888"/>
+          <rect x="95" y="108" width="130" height="4" fill="#888"/>
+          <rect x="95" y="162" width="130" height="4" fill="#888"/>
+          <!-- handle -->
+          <rect x="108" y="96" width="6" height="24" rx="3" fill="#555"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Flat — Алюминиевые молдинги</div>
+        <div class="door-name">Flat 07 — Тауп матовый</div>
+        <div class="door-spec">Алюминиевые горизонтальные молдинги · Flush frame · Высота до 2700 мм · Покраска RAL/NCS + шпон</div>
+        <div class="door-tags"><span class="door-tag">Алюминий</span><span class="door-tag">Минимализм</span><span class="door-tag">2700 мм</span></div>
+        <div class="door-price" onclick="openModal('Flat 07')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- WEST 57 -->
+    <div class="door-card" data-coll="west">
+      <div class="door-img" style="background:#C4BAA8;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#C0B49C"/>
+          <rect x="0" y="0" width="320" height="130" fill="#B4A890"/>
+          <rect x="95" y="8" width="130" height="204" fill="#C8BDA8" stroke="#9C9080" stroke-width="0.8"/>
+          <!-- milled grid 6mm -->
+          <line x1="115" y1="8" x2="115" y2="212" stroke="#9C8870" stroke-width="1.5"/>
+          <line x1="145" y1="8" x2="145" y2="212" stroke="#9C8870" stroke-width="1.5"/>
+          <line x1="175" y1="8" x2="175" y2="212" stroke="#9C8870" stroke-width="1.5"/>
+          <line x1="205" y1="8" x2="205" y2="212" stroke="#9C8870" stroke-width="1.5"/>
+          <line x1="95" y1="78" x2="225" y2="78" stroke="#9C8870" stroke-width="1.5"/>
+          <line x1="95" y1="148" x2="225" y2="148" stroke="#9C8870" stroke-width="1.5"/>
+          <!-- handle -->
+          <circle cx="110" cy="110" r="4" fill="#6B6760"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">West — Фрезерованные</div>
+        <div class="door-name">West 57 — Сетка</div>
+        <div class="door-spec">Итальянская эмаль RAL/NCS · Фрезеровка 6 мм · Flush frame · Высота до 2400 мм</div>
+        <div class="door-tags"><span class="door-tag">RAL/NCS</span><span class="door-tag">6 мм фреза</span><span class="door-tag">Модерн</span></div>
+        <div class="door-price" onclick="openModal('West 57')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- WEST 111 CLASSIC -->
+    <div class="door-card" data-coll="west">
+      <div class="door-img" style="background:#A8B4C0;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#A4B0BC"/>
+          <rect x="0" y="0" width="320" height="130" fill="#98A4B0"/>
+          <rect x="90" y="8" width="140" height="204" fill="#B0BECA" stroke="#8090A0" stroke-width="0.8"/>
+          <!-- classic panels milled -->
+          <rect x="98" y="16" width="124" height="80" fill="none" stroke="#8898A8" stroke-width="1.5"/>
+          <!-- oval -->
+          <ellipse cx="160" cy="130" rx="44" ry="28" fill="none" stroke="#8898A8" stroke-width="1.5"/>
+          <rect x="98" y="168" width="124" height="36" fill="none" stroke="#8898A8" stroke-width="1.5"/>
+          <!-- handle -->
+          <rect x="177" y="96" width="5" height="22" rx="2" fill="#6B7880"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">West — Классика</div>
+        <div class="door-name">West 111 — Голубой</div>
+        <div class="door-spec">Итальянская эмаль · Классические панели · Фрезеровка 6 мм · Высота до 2400 мм</div>
+        <div class="door-tags"><span class="door-tag">Классика</span><span class="door-tag">RAL/NCS</span></div>
+        <div class="door-price" onclick="openModal('West 111')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- WEST 125 GREEN -->
+    <div class="door-card" data-coll="west">
+      <div class="door-img" style="background:#7A9090;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#748C8C"/>
+          <rect x="0" y="0" width="320" height="130" fill="#688080"/>
+          <rect x="90" y="8" width="140" height="204" fill="#7E9898" stroke="#5A7070" stroke-width="0.8"/>
+          <!-- 2 vertical panels milled 20mm -->
+          <rect x="98" y="16" width="56" height="188" fill="none" stroke="#90AAAA" stroke-width="2"/>
+          <rect x="166" y="16" width="56" height="188" fill="none" stroke="#90AAAA" stroke-width="2"/>
+          <!-- handle -->
+          <rect x="104" y="100" width="20" height="5" rx="2" fill="#3A5858"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">West — Неоклассика</div>
+        <div class="door-name">West 125 — Зелёный</div>
+        <div class="door-spec">Итальянская эмаль · Фрезеровка 20 мм · 2 вертикальные панели · Высота до 2400 мм</div>
+        <div class="door-tags"><span class="door-tag">20 мм фреза</span><span class="door-tag">Неоклассика</span></div>
+        <div class="door-price" onclick="openModal('West 125')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- CLASSIC LOFT 02 -->
+    <div class="door-card" data-coll="classic">
+      <div class="door-img" style="background:#D8D0C0;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#D4CCBA"/>
+          <rect x="0" y="0" width="320" height="130" fill="#C8C0AE"/>
+          <rect x="90" y="8" width="140" height="204" fill="#DDD4C2" stroke="#B0A890" stroke-width="0.8"/>
+          <!-- 3-level milling top panel -->
+          <rect x="98" y="16" width="124" height="88" fill="none" stroke="#A89878" stroke-width="2"/>
+          <rect x="102" y="20" width="116" height="80" fill="none" stroke="#A89878" stroke-width="1"/>
+          <rect x="106" y="24" width="108" height="72" fill="none" stroke="#A89878" stroke-width="0.5"/>
+          <!-- bottom panel -->
+          <rect x="98" y="114" width="124" height="90" fill="none" stroke="#A89878" stroke-width="2"/>
+          <rect x="102" y="118" width="116" height="82" fill="none" stroke="#A89878" stroke-width="1"/>
+          <rect x="106" y="122" width="108" height="74" fill="none" stroke="#A89878" stroke-width="0.5"/>
+          <!-- handle -->
+          <circle cx="210" cy="110" r="4" fill="#7A7060"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Classic Loft — Трёхуровневая фрезеровка</div>
+        <div class="door-name">Classic Loft 02</div>
+        <div class="door-spec">Итальянская эмаль · 3-уровневая фрезеровка · Глубокий рельеф · Высота до 2400 мм</div>
+        <div class="door-tags"><span class="door-tag">Неоклассика</span><span class="door-tag">3 уровня</span><span class="door-tag">RAL/NCS</span></div>
+        <div class="door-price" onclick="openModal('Classic Loft 02')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- GLASS STILE -->
+    <div class="door-card" data-coll="glass">
+      <div class="door-img" style="background:#3C3838;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#383434"/>
+          <rect x="0" y="0" width="320" height="130" fill="#2C2828"/>
+          <rect x="90" y="8" width="140" height="204" fill="#2E2A2A" stroke="#444" stroke-width="0.5"/>
+          <!-- glass panel bronze -->
+          <rect x="115" y="8" width="90" height="204" fill="rgba(160,120,60,0.45)" stroke="#B08040" stroke-width="0.5"/>
+          <!-- handle -->
+          <rect x="100" y="96" width="4" height="28" rx="2" fill="#888"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Glass, Stile — Стекло + шпон</div>
+        <div class="door-name">Glass 03 — Бронза</div>
+        <div class="door-spec">Шпон натуральный + стекло бронза · Зеркало графит · 2 стекла 4 мм · Высота до 2700 мм</div>
+        <div class="door-tags"><span class="door-tag">Стекло 4+4</span><span class="door-tag">Шпон</span><span class="door-tag">2700 мм</span></div>
+        <div class="door-price" onclick="openModal('Glass 03')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- FORTE -->
+    <div class="door-card" data-coll="forte">
+      <div class="door-img" style="background:#4A4240;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#463E3C"/>
+          <rect x="0" y="0" width="320" height="130" fill="#3A3432"/>
+          <!-- eco-veneer texture -->
+          <rect x="90" y="8" width="140" height="204" fill="#4A4240" stroke="#333" stroke-width="0.5"/>
+          <line x1="100" y1="8" x2="100" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="112" y1="8" x2="112" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="124" y1="8" x2="124" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="136" y1="8" x2="136" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="148" y1="8" x2="148" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="160" y1="8" x2="160" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="172" y1="8" x2="172" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="184" y1="8" x2="184" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="196" y1="8" x2="196" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="208" y1="8" x2="208" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <line x1="220" y1="8" x2="220" y2="212" stroke="#404040" stroke-width="1" opacity="0.4"/>
+          <!-- mirror strip -->
+          <rect x="90" y="88" width="140" height="24" fill="rgba(160,140,100,0.3)" stroke="#806040" stroke-width="0.5"/>
+          <!-- handle -->
+          <circle cx="107" cy="100" r="4" fill="#888"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Forte — Эко-шпон + зеркало</div>
+        <div class="door-name">Forte 01 — Венге</div>
+        <div class="door-spec">Эко-шпон венге + зеркало Silver · Flush frame · Высота до 2200 мм · Soft-touch покрытие</div>
+        <div class="door-tags"><span class="door-tag">Эко-шпон</span><span class="door-tag">Зеркало</span><span class="door-tag">Минимализм</span></div>
+        <div class="door-price" onclick="openModal('Forte 01')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- BOGEMIA VIP -->
+    <div class="door-card" data-coll="vip">
+      <div class="door-img" style="background:#C8B898;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#C4B494"/>
+          <rect x="0" y="0" width="320" height="130" fill="#B8A888"/>
+          <rect x="90" y="8" width="140" height="204" fill="rgba(210,195,165,0.5)" stroke="#9C8858" stroke-width="0.5"/>
+          <!-- sandblasted pattern circles -->
+          <circle cx="130" cy="55" r="22" fill="none" stroke="rgba(160,130,80,0.55)" stroke-width="1.5"/>
+          <circle cx="160" cy="80" r="30" fill="none" stroke="rgba(160,130,80,0.45)" stroke-width="1.5"/>
+          <circle cx="185" cy="50" r="18" fill="none" stroke="rgba(160,130,80,0.55)" stroke-width="1.5"/>
+          <circle cx="140" cy="130" r="25" fill="none" stroke="rgba(160,130,80,0.4)" stroke-width="1.5"/>
+          <circle cx="175" cy="150" r="20" fill="none" stroke="rgba(160,130,80,0.5)" stroke-width="1.5"/>
+          <circle cx="155" cy="175" r="18" fill="none" stroke="rgba(160,130,80,0.45)" stroke-width="1.5"/>
+          <!-- handle -->
+          <circle cx="107" cy="110" r="4" fill="#8B7043"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">Bogemia VIP — Люкс-коллекция</div>
+        <div class="door-name">Bogemia VIP 69</div>
+        <div class="door-spec">Сатин-пескоструй на зеркале · Орнамент · Алюм. кромка · Высота до 2700 мм · Шпон или RAL</div>
+        <div class="door-tags"><span class="door-tag">Люкс</span><span class="door-tag">Зеркало</span><span class="door-tag">Орнамент</span></div>
+        <div class="door-price" onclick="openModal('Bogemia VIP 69')">Запросить цену →</div>
+      </div>
+    </div>
+
+    <!-- ALL GLASS -->
+    <div class="door-card" data-coll="glass">
+      <div class="door-img" style="background:#F0F4F0;">
+        <svg width="100%" height="220" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="320" height="220" fill="#ECEFEC"/>
+          <rect x="0" y="0" width="320" height="130" fill="#E0E4E0"/>
+          <!-- all-glass door with white satin -->
+          <rect x="90" y="8" width="140" height="204" fill="rgba(230,240,235,0.9)" stroke="#AAB8AA" stroke-width="1"/>
+          <!-- satin organic pattern -->
+          <ellipse cx="145" cy="80" rx="35" ry="55" fill="none" stroke="rgba(80,160,100,0.2)" stroke-width="2"/>
+          <ellipse cx="175" cy="140" rx="28" ry="42" fill="none" stroke="rgba(80,160,100,0.15)" stroke-width="2"/>
+          <ellipse cx="155" cy="110" rx="50" ry="70" fill="none" stroke="rgba(80,160,100,0.1)" stroke-width="3"/>
+          <!-- clip hinges -->
+          <rect x="86" y="30" width="8" height="18" rx="2" fill="#AAAAAA"/>
+          <rect x="86" y="170" width="8" height="18" rx="2" fill="#AAAAAA"/>
+          <!-- handle -->
+          <rect x="220" y="96" width="8" height="28" rx="4" fill="#BBBBBB"/>
+        </svg>
+      </div>
+      <div class="door-info">
+        <div class="door-collection">All-Glass — Цельное стекло</div>
+        <div class="door-name">All-Glass 23 — White Satin</div>
+        <div class="door-spec">Стекло 8 мм · White Satin · Сатин-пескоструй орнамент · Высота до 2400 мм · Шпон или RAL</div>
+        <div class="door-tags"><span class="door-tag">Стекло 8 мм</span><span class="door-tag">Сатин</span><span class="door-tag">Минимализм</span></div>
+        <div class="door-price" onclick="openModal('All-Glass 23')">Запросить цену →</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FURNITURE -->
+<section id="furniture">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Комплектация</div>
+      <h2 class="section-title">Итальянская мебель и материалы</h2>
+    </div>
+    <a href="#contact" class="section-link">Запросить подборку →</a>
+  </div>
+  <div class="furniture-grid">
+    <div class="furniture-card">
+      <div class="furniture-num">I</div>
+      <div class="furniture-name">Мягкая мебель</div>
+      <div class="furniture-desc">Диваны, кресла, пуфы от Natuzzi Italia, Flexform, Baxter, Ditre Italia, B&B Italia, Minotti — напрямую с фабрик по оптовым ценам</div>
+      <a href="#contact" class="furniture-link">Запросить каталог →</a>
+    </div>
+    <div class="furniture-card">
+      <div class="furniture-num">II</div>
+      <div class="furniture-name">Кухни и столовые</div>
+      <div class="furniture-desc">Кухни Scavolini, Poliform Varenna, Aran World, Snaidero; обеденные группы Cattelan Italia, Calligaris, Bonaldo</div>
+      <a href="#contact" class="furniture-link">Запросить каталог →</a>
+    </div>
+    <div class="furniture-card">
+      <div class="furniture-num">III</div>
+      <div class="furniture-name">Спальни и системы хранения</div>
+      <div class="furniture-desc">Спальни и гардеробные от Poliform, Molteni&C, Flou, Lema, Jesse — проектирование и поставка</div>
+      <a href="#contact" class="furniture-link">Запросить каталог →</a>
+    </div>
+    <div class="furniture-card">
+      <div class="furniture-num">IV</div>
+      <div class="furniture-name">Свет, сантехника, декор</div>
+      <div class="furniture-desc">Светильники Artemide, Flos, Vibia; сантехника Antonio Lupi, Agape, Cielo; декор и текстиль от европейских брендов</div>
+      <a href="#contact" class="furniture-link">Запросить каталог →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Фабрики-партнёры</div>
+      <h2 class="section-title">С кем мы работаем</h2>
+    </div>
+  </div>
+  <p class="brands-intro">Более 1000 итальянских и европейских фабрик в нашей базе. Прямые контракты без посредников — вы получаете продукцию по тем же ценам, что действуют на заводе. Если нужной фабрики нет в списке — делаем запрос в течение 3 рабочих дней.</p>
+  <div class="brands-cloud">
+    <span class="brand-chip">A.I.F. Uno</span><span class="brand-chip">A.L.A. Mobili d'Arte</span><span class="brand-chip">Agape</span><span class="brand-chip">Agostini Mobili</span><span class="brand-chip">Agresti</span><span class="brand-chip">Airnova</span><span class="brand-chip">Alias</span><span class="brand-chip">Alivar</span><span class="brand-chip">AltaModa</span><span class="brand-chip">Althea</span><span class="brand-chip">Angelo Cappellini</span><span class="brand-chip">Annibale Colombo</span><span class="brand-chip">Antonio Lupi</span><span class="brand-chip">Aran World</span><span class="brand-chip">Arbi</span><span class="brand-chip">Arketipo</span><span class="brand-chip">Arredamenti M.I.R.E.</span><span class="brand-chip">Artemide</span><span class="brand-chip">B&B Italia</span><span class="brand-chip">Baxter</span><span class="brand-chip">Boffi</span><span class="brand-chip">Bonaldo</span><span class="brand-chip">Bontempi Casa</span><span class="brand-chip">Calligaris</span><span class="brand-chip">Cattelan Italia</span><span class="brand-chip">Ceramica Cielo</span><span class="brand-chip">Colombini</span><span class="brand-chip">Coro</span><span class="brand-chip">Cristina Rubinetterie</span><span class="brand-chip">De Castelli</span><span class="brand-chip">Ditre Italia</span><span class="brand-chip">Doimocasa</span><span class="brand-chip">Driade</span><span class="brand-chip">Ellebi</span><span class="brand-chip">Emmemobili</span><span class="brand-chip">Erba</span><span class="brand-chip">Fantini</span><span class="brand-chip">Flexform</span><span class="brand-chip">Flos</span><span class="brand-chip">Flou</span><span class="brand-chip">Fratelli Barri</span><span class="brand-chip">Freixanet</span><span class="brand-chip">Gallotti & Radice</span><span class="brand-chip">Gamma</span><span class="brand-chip">Gervasoni</span><span class="brand-chip">Giorgetti</span><span class="brand-chip">Giorgioni Arredamenti</span><span class="brand-chip">Glasscrafters</span><span class="brand-chip">Glas Italia</span><span class="brand-chip">Gresso</span><span class="brand-chip">Gubi</span><span class="brand-chip">Henge</span><span class="brand-chip">Highgate</span><span class="brand-chip">Ipe Cavalli</span><span class="brand-chip">Ivano Redaelli</span><span class="brand-chip">Jesse</span><span class="brand-chip">Lago</span><span class="brand-chip">Laurameroni</span><span class="brand-chip">Lema</span><span class="brand-chip">Leucos</span><span class="brand-chip">Ligne Roset</span><span class="brand-chip">Living Divani</span><span class="brand-chip">Loftus</span><span class="brand-chip">Louis Poulsen</span><span class="brand-chip">Magis</span><span class="brand-chip">Maronese</span><span class="brand-chip">Martini Mobili</span><span class="brand-chip">Maxalto</span><span class="brand-chip">Meridiani</span><span class="brand-chip">Minotti</span><span class="brand-chip">Molteni & C</span><span class="brand-chip">Moroso</span><span class="brand-chip">Morozzi Annalaura</span><span class="brand-chip">Natuzzi Italia</span><span class="brand-chip">Nemo</span><span class="brand-chip">Noken</span><span class="brand-chip">Offecct</span><span class="brand-chip">Opinion Ciatti</span><span class="brand-chip">Pama</span><span class="brand-chip">Pedrali</span><span class="brand-chip">Poliform</span><span class="brand-chip">Poltrona Frau</span><span class="brand-chip">Potocco</span><span class="brand-chip">Prama</span><span class="brand-chip">Provasi</span><span class="brand-chip">Punt Mobles</span><span class="brand-chip">RH</span><span class="brand-chip">Roca</span><span class="brand-chip">Riva 1920</span><span class="brand-chip">Roberto Cavalli Home</span><span class="brand-chip">Rossetto</span><span class="brand-chip">Scavolini</span><span class="brand-chip">Schiffini</span><span class="brand-chip">Sforzin</span><span class="brand-chip">Silvano Grifoni</span><span class="brand-chip">Snaidero</span><span class="brand-chip">Talenti</span><span class="brand-chip">Targetti</span><span class="brand-chip">Trussardi Casa</span><span class="brand-chip">Tribu</span><span class="brand-chip">Turri</span><span class="brand-chip">Varenna by Poliform</span><span class="brand-chip">Versace Home</span><span class="brand-chip">Vibia</span><span class="brand-chip">Vipp</span><span class="brand-chip">Wittmann</span><span class="brand-chip">XL Boom</span><span class="brand-chip">Zanaboni</span><span class="brand-chip">Zanotta</span><span class="brand-chip">Zeus</span>
+  </div>
+  <p class="brands-note">Это лишь часть нашего портфеля. <strong>1000+ фабрик</strong> — если нужного бренда нет в списке, <a href="#contact" style="color:var(--gold);text-decoration:none;">отправьте запрос</a> и мы подготовим предложение в течение 3 дней.</p>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-left">
+    <div class="section-eyebrow">О компании</div>
+    <h2 class="section-title">AP Studio</h2>
+    <p class="about-text">Мы — студия дизайна и комплектации интерьеров с более чем 30-летним опытом работы на рынке. Специализируемся на частных резиденциях, девелоперских проектах, отелях и ресторанах.</p>
+    <p class="about-text" style="margin-top:14px;">Наше направление — дизайн, ремонт, комплектация итальянскими мебельными брендами и производство корпусной мебели. Прямые контракты с более чем 1000 европейскими фабриками позволяют предлагать продукцию по оптовым ценам с гарантией оригинала.</p>
+    <div class="about-stats">
+      <div class="about-stat"><div class="about-stat-num">30+</div><div class="about-stat-label">Лет на рынке</div></div>
+      <div class="about-stat"><div class="about-stat-num">500+</div><div class="about-stat-label">Проектов реализовано</div></div>
+      <div class="about-stat"><div class="about-stat-num">1000+</div><div class="about-stat-label">Фабрик-партнёров</div></div>
+      <div class="about-stat"><div class="about-stat-num">4</div><div class="about-stat-label">Страны работы</div></div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-eyebrow">Наши направления</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:28px;">Что входит в нашу работу</h3>
+    <div style="display:flex;flex-direction:column;gap:0;border:0.5px solid var(--border);">
+      <div style="padding:18px 20px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text);font-weight:500;">Дизайн интерьера</span>
+        <span style="font-size:11px;color:var(--text3);">Концепция · 3D · Надзор</span>
+      </div>
+      <div style="padding:18px 20px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text);font-weight:500;">Ремонт под ключ</span>
+        <span style="font-size:11px;color:var(--text3);">Полный цикл</span>
+      </div>
+      <div style="padding:18px 20px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text);font-weight:500;">Комплектация итальянскими брендами</span>
+        <span style="font-size:11px;color:var(--text3);">1000+ фабрик</span>
+      </div>
+      <div style="padding:18px 20px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text);font-weight:500;">Производство корпусной мебели</span>
+        <span style="font-size:11px;color:var(--text3);">Собственное производство</span>
+      </div>
+      <div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text);font-weight:500;">Межкомнатные и бронированные двери</span>
+        <span style="font-size:11px;color:var(--text3);">Поставка + монтаж</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-left">
+    <div class="section-eyebrow">Связаться</div>
+    <h2 class="section-title">Обсудим ваш проект</h2>
+    <p style="color:var(--text2);font-size:14px;line-height:1.8;margin-top:16px;max-width:380px;">Оставьте заявку — ответим в течение часа и предложим решение под ваш бюджет и задачи.</p>
+    <div class="contact-info">
+      <a href="tel:+35988XXXXXXX" class="contact-row">
+        <div class="contact-icon-box">☎</div>+359 88 XXX XXXX
+      </a>
+      <a href="https://wa.me/35988XXXXXXX" class="contact-row" target="_blank">
+        <div class="contact-icon-box">W</div>WhatsApp
+      </a>
+      <a href="https://t.me/apstudio" class="contact-row" target="_blank">
+        <div class="contact-icon-box">T</div>Telegram
+      </a>
+      <a href="https://instagram.com/ap.studio" class="contact-row" target="_blank">
+        <div class="contact-icon-box">IG</div>@ap.studio
+      </a>
+      <a href="mailto:info@apstudio.bg" class="contact-row">
+        <div class="contact-icon-box">@</div>info@apstudio.bg
+      </a>
+      <a href="#" class="contact-row">
+        <div class="contact-icon-box">⊕</div>Варна, Болгария
+      </a>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3 class="form-title">Оставить заявку</h3>
+    <form id="contact-form" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Имя</label>
+          <input class="form-input" type="text" placeholder="Анна" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Телефон</label>
+          <input class="form-input" type="tel" placeholder="+359 / +38 / +7">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Тип проекта</label>
+        <select class="form-select">
+          <option>Дизайн интерьера</option>
+          <option>Ремонт под ключ</option>
+          <option>Комплектация итальянскими брендами</option>
+          <option>Производство корпусной мебели</option>
+          <option>Каталог дверей</option>
+          <option>Итальянская мебель</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Сообщение</label>
+        <textarea class="form-textarea" rows="4" placeholder="Расскажите о вашем проекте — площадь, стиль, бюджет..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Отправить заявку</button>
+    </form>
+    <div id="form-success" style="display:none;padding:24px;background:var(--bg2);margin-top:16px;font-size:14px;color:var(--text2);text-align:center;line-height:1.7;">
+      Заявка принята. Мы свяжемся с вами в течение часа.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">AP <span>Studio</span></div>
+    <div class="footer-links">
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#doors">Двери</a>
+      <a href="#furniture">Мебель</a>
+      <a href="#brands">Фабрики</a>
+      <a href="#about">О нас</a>
+      <a href="#contact">Контакты</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 AP Studio · Варна, Болгария</span>
+    <span>Дизайн · Ремонт · Комплектация · Производство</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Запрос цены</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:24px;" id="modal-title">Дверь</h3>
+    <div class="form-group">
+      <label class="form-label">Ваше имя</label>
+      <input class="form-input" type="text" placeholder="Анна" id="modal-name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Телефон или WhatsApp</label>
+      <input class="form-input" type="tel" placeholder="+359 / +38 / +7" id="modal-phone">
+    </div>
+    <button class="btn-submit" onclick="sendRequest()">Отправи�
